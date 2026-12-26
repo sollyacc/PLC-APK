@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب | PLC</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: linear-gradient(135deg, #48cae4, #0d0552);
+    }
+
+    .signup {
+      width: min(100%, 440px);
+      padding: 28px;
+      background: #191b17;
+      border: 1px solid #3a403b;
+      border-radius: 20px;
+    }
+
+    h1 {
+  text-align: center;
+  color: #ffd42a;
+  font-size: 26px;
+}
+    
+    label {
+      display: block;
+      margin: 15px 0 7px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #55574b;
+      border-radius: 9px;
+      background: #10120f;
+      color: white;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: 2px solid #48cae4;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      border: 0;
+      border-radius: 9px;
+      background: #48cae4;
+      color: #10120f;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .back {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    a {
+      color: #ffd42a;
+    }
+    h1 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: 42px;
+  letter-spacing: 2px;
+  color: #ffd42a;
+}
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <main class="signup">
+    <h1 dir="ltr">Here We Go, PLC!</h1>
+
+    <form>
+      <label for="name">أسمك ولقبك</label>
+      <input id="name" type="text" placeholder=" أسمك وأسم عيلتك هذي مش محتاجه">
+
+      <label for="email">أيميلك [ YOUR EMAIL ]</label>
+      <input id="email" type="email" placeholder="لإنشاء الحساب ولتغيير كلمة السر في حال نسيانها [أجباري]">
+
+      <label for="password">باسووردك [ YOUR PASSWORD ]</label>
+      <input id="password" type="password" placeholder="أكتب كلمة مرور وقم بحفظها">
+
+      <label for="confirm">تأكيد الباسوورد [CONFIRM YOUR PASSWORD]</label>
+      <input id="confirm" type="password" placeholder="أعد كتابة كلمة المرور">
+
+      <button type="button">إنشاء حساب</button>
+    </form>
+
+    <p class="back">
+      عندك حساب؟
+      <a href="index.html">شن تراجي سجل دخولك</a>
+    </p>
+  </main>
+</body>
+</html>
