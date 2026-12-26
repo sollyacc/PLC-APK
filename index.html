@@ -305,6 +305,12 @@
     animation: none;
   }
 }
+  
+    .auth-feedback { margin: 12px 0; text-align: center; line-height: 1.6; }
+    .auth-code { margin-top: 16px; }
+    .auth-code[hidden] { display: none; }
+    .auth-code input { margin-top: 8px; }
+    .auth-code button { margin-top: 10px; }
   </style>
 </head>
 
@@ -324,14 +330,14 @@
     <section class="login">
       <h2>بــوابــة الأبــطــال</h2>
 
-      <form>
+      <form id="login-form">
         <label for="username">أيميلك [ YOUR EMAIL ]</label>
-        <input id="username" type="text" placeholder="أكتب الإيميل اللي أنشأت بيه حسابك">
+        <input id="username" type="email" autocomplete="email" required placeholder="أكتب الإيميل اللي أنشأت بيه حسابك">
 
         <label for="password">باسووردك [ YOUR PASSWORD ]</label>
-        <input id="password" type="password" placeholder="باسووردك يا عيني أكيد مش ح تكون نسيتها">
+        <input id="password" type="password" autocomplete="current-password" required placeholder="باسووردك يا عيني أكيد مش ح تكون نسيتها">
 
-        <button type="button">أنضم الى PLC الأن</button>
+        <button type="submit">أنضم الى PLC الأن</button>
       </form>
 <p style="text-align: center; margin-top: 18px; color: white;">
   معندكش حساب؟
@@ -343,5 +349,7 @@
       <p class="note">الموقع قيد تجربه المشرف فيصل الشريف وليس جاهزا للاطلاق حتى الان.</p>
     </section>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="plc-auth.js"></script>
 </body>
 </html>

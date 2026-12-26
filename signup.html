@@ -81,6 +81,12 @@
   letter-spacing: 2px;
   color: #ffd42a;
 }
+  
+    .auth-feedback { margin: 12px 0; text-align: center; line-height: 1.6; }
+    .auth-code { margin-top: 16px; }
+    .auth-code[hidden] { display: none; }
+    .auth-code input { margin-top: 8px; }
+    .auth-code button { margin-top: 10px; }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 </head>
@@ -89,20 +95,20 @@
   <main class="signup">
     <h1 dir="ltr">Here We Go, PLC!</h1>
 
-    <form>
+    <form id="signup-form">
       <label for="name">أسمك ولقبك</label>
-      <input id="name" type="text" placeholder=" أسمك وأسم عيلتك هذي مش محتاجه">
+      <input id="name" required type="text" placeholder=" أسمك وأسم عيلتك هذي مش محتاجه">
 
       <label for="email">أيميلك [ YOUR EMAIL ]</label>
-      <input id="email" type="email" placeholder="لإنشاء الحساب ولتغيير كلمة السر في حال نسيانها [أجباري]">
+      <input id="email" required type="email" placeholder="لإنشاء الحساب ولتغيير كلمة السر في حال نسيانها [أجباري]">
 
       <label for="password">باسووردك [ YOUR PASSWORD ]</label>
-      <input id="password" type="password" placeholder="أكتب كلمة مرور وقم بحفظها">
+      <input id="password" minlength="8" autocomplete="new-password" required type="password" placeholder="أكتب كلمة مرور وقم بحفظها">
 
       <label for="confirm">تأكيد الباسوورد [CONFIRM YOUR PASSWORD]</label>
-      <input id="confirm" type="password" placeholder="أعد كتابة كلمة المرور">
+      <input id="confirm" autocomplete="new-password" required type="password" placeholder="أعد كتابة كلمة المرور">
 
-      <button type="button">إنشاء حساب</button>
+      <button type="submit">إنشاء حساب</button>
     </form>
 
     <p class="back">
@@ -110,5 +116,7 @@
       <a href="index.html">شن تراجي سجل دخولك</a>
     </p>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="plc-auth.js"></script>
 </body>
 </html>
