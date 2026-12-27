@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تأكيد البريد | PLC</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: 20px; display: grid; place-items: center;
+      font-family: Arial, sans-serif; color: white; background: linear-gradient(135deg,#48cae4,#0d0552); }
+    main { width: min(100%, 440px); padding: clamp(20px, 5vw, 30px); background: #191b17;
+      border: 1px solid #3a403b; border-radius: 20px; text-align: center; animation: enter .45s ease both; }
+    @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    h1 { color: #48cae4; font-size: 25px; margin: 0 0 14px; }
+    p { line-height: 1.7; }
+    #verify-email { direction: ltr; overflow-wrap: anywhere; color: #b9eaff; }
+    .digits { display: flex; direction: ltr; gap: 7px; margin: 22px 0; justify-content: center; }
+    .digit { min-width: 0; width: 100%; max-width: 48px; height: 54px; border-radius: 9px;
+      border: 1px solid #666b61; background: #10120f; color: white; text-align: center; font-size: 24px;
+      transition: border-color .2s, background .2s; }
+    .digit:focus { outline: 2px solid #48cae4; }
+    .invalid .digit { border-color: #ff6262; background: #391b1b; }
+    .valid .digit { border-color: #42d878; background: #163723; }
+    button { width: 100%; padding: 13px; border: 0; border-radius: 9px; background: #48cae4;
+      font-size: 16px; font-weight: bold; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: default; }
+    #resend { margin-top: 12px; background: transparent; color: #48cae4; }
+    a { color: #ffd42a; }
+    [data-state=error] { color: #ff7272; }
+    [data-state=success] { color: #4ce383; }
+    @media (prefers-reduced-motion: reduce) { main { animation: none; } .digit { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>تأكيد البريد الإلكتروني</h1>
+    <p>اكتب الكود اللي وصلك على بريدك الإلكتروني.</p>
+    <p id="verify-email"></p>
+    <form id="verify-form">
+      <div class="digits">
+        <input class="digit" aria-label="الرقم الأول" inputmode="numeric" autocomplete="one-time-code">
+        <input class="digit" aria-label="الرقم الثاني" inputmode="numeric">
+        <input class="digit" aria-label="الرقم الثالث" inputmode="numeric">
+        <input class="digit" aria-label="الرقم الرابع" inputmode="numeric">
+        <input class="digit" aria-label="الرقم الخامس" inputmode="numeric">
+        <input class="digit" aria-label="الرقم السادس" inputmode="numeric">
+      </div>
+      <button type="submit">تأكيد الكود</button>
+    </form>
+    <p id="verify-feedback" role="status" aria-live="polite"></p>
+    <button id="resend" type="button">إعادة إرسال الكود</button>
+    <p><a href="index.html">الرجوع لتسجيل الدخول</a></p>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="plc-auth.js"></script>
+</body>
+</html>
