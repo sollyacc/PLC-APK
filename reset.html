@@ -57,8 +57,7 @@
           const { error } = await client.auth.updateUser({ password });
           if (error) { message.textContent = 'تعذر حفظ كلمة السر. اطلب رابط استرجاع جديدًا.'; return; }
           await client.auth.signOut({ scope:'local' });
-          form.hidden = true;
-          message.textContent = 'تم تغيير كلمة السر. تقدر ترجع لتسجيل الدخول.';
+          location.replace('reset-success.html');
         } catch { message.textContent = 'تعذر الاتصال بخدمة الحسابات.'; }
         finally { button.disabled = false; }
       });
