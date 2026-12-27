@@ -64,7 +64,7 @@
     resetLink.addEventListener('click', async () => {
       const email = form.querySelector('#username').value.trim();
       if (!email || !form.querySelector('#username').checkValidity()) {
-        tell('اكتب إيميل حسابك أولًا، وبعدها اضغط نسيت كلمة السر.');
+        tell('يا طيب! أكتب إيميلك بعدها رص ع نسيت كلمة سر باش نقدروا نبعتولك رابط.');
         form.querySelector('#username').focus(); return;
       }
       resetLink.disabled = true;
@@ -72,7 +72,7 @@
         const { error } = await client.auth.resetPasswordForEmail(email, {
           redirectTo: new URL('reset.html', location.href).href
         });
-        tell(error ? errorText(error) : 'لو الحساب موجود، بتوصلك رسالة فيها رابط لتغيير كلمة السر.');
+        tell(error ? errorText(error) : 'تمام يا طيب! لو إيميلك مربوط بسيرفرنا، بنبعتولك عليه رابط باش تغير باسووردك. شيّك ع بريدك.');
       } catch { tell('تعذر إرسال الرسالة. حاول لاحقًا.'); }
       finally { resetLink.disabled = false; }
     });
