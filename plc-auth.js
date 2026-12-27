@@ -87,7 +87,7 @@
     if (busy) return;
     const token = inputs.map(i => i.value).join('');
     if (!email) { tell('ابدأ من صفحة إنشاء الحساب.', 'error'); return; }
-    if (!/^\d{6}$/.test(token)) { tell('اكتب الأرقام الستة أولًا.', 'error'); return; }
+    if (!/^\d{8}$/.test(token)) { tell('اكتب الأرقام الثمانية أولًا.', 'error'); return; }
     busy = true; submit.disabled = true; tell('جاري التحقق...');
     try {
       const { error } = await client.auth.verifyOtp({ email, token, type: 'email' });
@@ -109,25 +109,25 @@
       verifyForm.classList.remove('invalid', 'valid');
       const digits = input.value.replace(/\D/g, '');
       if (digits.length > 1) {
-        digits.slice(0, 6 - n).split('').forEach((digit, j) => { inputs[n + j].value = digit; });
+        digits.slice(0, inputs.length - n).split('').forEach((digit, j) => { inputs[n + j].value = digit; });
         if (inputs.every(i => i.value)) verify();
-        else inputs[Math.min(n + digits.length, 5)].focus();
+        else inputs[Math.min(n + digits.length, inputs.length - 1)].focus();
         return;
       }
       input.value = digits.slice(-1);
-      if (input.value && n < 5) inputs[n + 1].focus();
+      if (input.value && n < inputs.length - 1) inputs[n + 1].focus();
       if (inputs.every(i => i.value)) verify();
     });
     input.addEventListener('keydown', e => {
       if (e.key === 'Backspace' && !input.value && n > 0) inputs[n - 1].focus();
       if (e.key === 'ArrowLeft' && n > 0) inputs[n - 1].focus();
-      if (e.key === 'ArrowRight' && n < 5) inputs[n + 1].focus();
+      if (e.key === 'ArrowRight' && n < inputs.length - 1) inputs[n + 1].focus();
     });
     input.addEventListener('paste', e => {
       e.preventDefault();
-      const digits = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, 6);
+      const digits = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, inputs.length);
       inputs.forEach((i, j) => { i.value = digits[j] || ''; });
-      if (digits.length === 6) verify(); else inputs[Math.min(digits.length, 5)].focus();
+      if (digits.length === inputs.length) verify(); else inputs[Math.min(digits.length, inputs.length - 1)].focus();
     });
   });
   verifyForm.addEventListener('submit', e => { e.preventDefault(); verify(); });
