@@ -56,6 +56,26 @@
     const label = document.createElement('label');
     label.innerHTML = '<input id="remember" type="checkbox" style="width:auto"> تذكرني على هذا الجهاز';
     form.querySelector('button').before(label);
+    const resetLink = document.createElement('button');
+    resetLink.type = 'button';
+    resetLink.textContent = 'نسيت كلمة السر؟';
+    resetLink.style.cssText = 'background:transparent;color:#48cae4;margin-top:8px;padding:6px;';
+    form.after(resetLink);
+    resetLink.addEventListener('click', async () => {
+      const email = form.querySelector('#username').value.trim();
+      if (!email || !form.querySelector('#username').checkValidity()) {
+        tell('اكتب إيميل حسابك أولًا، وبعدها اضغط نسيت كلمة السر.');
+        form.querySelector('#username').focus(); return;
+      }
+      resetLink.disabled = true;
+      try {
+        const { error } = await client.auth.resetPasswordForEmail(email, {
+          redirectTo: new URL('reset.html', location.href).href
+        });
+        tell(error ? errorText(error) : 'لو الحساب موجود، بتوصلك رسالة فيها رابط لتغيير كلمة السر.');
+      } catch { tell('تعذر إرسال الرسالة. حاول لاحقًا.'); }
+      finally { resetLink.disabled = false; }
+    });
     if (new URLSearchParams(location.search).get('verified') === '1') {
       tell('تم تأكيد البريد. تقدر تسجل دخولك الآن.', 'success');
       history.replaceState(null, '', location.pathname);
