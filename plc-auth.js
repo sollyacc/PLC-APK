@@ -89,7 +89,7 @@
           password: form.querySelector('#password').value
         });
         if (error) { tell(errorText(error), 'error'); return; }
-        tell('تم تسجيل الدخول بنجاح.', 'success');
+        location.assign('app.html#home');
       } catch { tell('تعذر الاتصال بخدمة الحسابات.', 'error'); }
       finally { button.disabled = false; }
     });

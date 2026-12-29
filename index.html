@@ -102,221 +102,36 @@
       font-size: 13px;
     }
   
-  .plc-intro {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  background: linear-gradient(145deg, #101946, #174da0, #24b9e0);
-  animation: plcExit 0.6s ease 2.2s forwards;
-}
-
-.plc-intro img {
-  width: 140px;
-  height: 140px;
-  object-fit: cover;
-  border-radius: 50%;
-  box-shadow: 0 0 35px #ffd42a80;
-  animation: plcLogo 1s ease-out both;
-}
-
-.plc-intro p {
-  color: white;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
   
-.plc-intro {
-  background: linear-gradient(135deg, #081438, #174da0, #24b9e0);
-  background-size: 200% 200%;
-  animation: plcSmoothExit 4s ease-in-out forwards;
-}
-
-.plc-intro img {
-  animation: plcSmoothLogo 3.5s ease-in-out both;
-}
-
-.plc-intro p {
-  animation: plcSmoothText 3.5s ease-in-out both;
-}
-
-@keyframes plcSmoothLogo {
-  0% {
-    opacity: 0;
-    transform: scale(0.5) rotate(-12deg);
-    filter: blur(8px);
-  }
-
-  30% {
-    opacity: 1;
-    transform: scale(1.06) rotate(0deg);
-    filter: blur(0);
-  }
-
-  65% {
-    opacity: 1;
-    transform: scale(1);
-    filter: blur(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scale(1.25);
-    filter: blur(5px);
-  }
-}
-
-@keyframes plcSmoothText {
-  0%, 20% { opacity: 0; }
-  40%, 75% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes plcSmoothExit {
-  0%, 70% {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  100% {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .plc-intro {
-    animation: plcStillExit 0.01s linear 3s forwards;
-  }
-
-  .plc-intro img,
-  .plc-intro p {
-    animation: none;
-  }
-}
-
-@keyframes plcStillExit {
-  to {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-
-.plc-intro {
-  animation: plcFadeOut 4s ease-in-out forwards;
-}
-
-.plc-intro img {
-  animation: plcLogoIn 3.5s ease-in-out both;
-}
-
-.plc-intro p {
-  animation: plcTextIn 3.5s ease-in-out both;
-}
-
-@keyframes plcLogoIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.5) rotate(-12deg);
-    filter: blur(8px);
-  }
-  30%, 65% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-    filter: blur(0);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.2);
-    filter: blur(5px);
-  }
-}
-
-@keyframes plcTextIn {
-  0%, 20% { opacity: 0; }
-  40%, 75% { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-@keyframes plcFadeOut {
-  0%, 70% {
-    opacity: 1;
-    visibility: visible;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .plc-intro {
-    animation: plcFadeOut 0.8s ease 3s forwards;
-  }
-
-  .plc-intro img,
-  .plc-intro p {
-    animation: none;
-  }
-}
-
-.plc-intro {
-  animation: plcGentleFade 4.5s linear forwards;
-}
-
-.plc-intro img {
-  animation: plcLogoIn 4.5s ease-in-out both;
-}
-
-.plc-intro p {
-  animation: plcTextIn 4.5s ease-in-out both;
-}
-
-@keyframes plcGentleFade {
-  0%, 30% {
-    opacity: 1;
-    visibility: visible;
-  }
-
-  65% {
-    opacity: 0.55;
-    visibility: visible;
-  }
-
-  100% {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .plc-intro {
-    animation: plcGentleFade 4.5s linear forwards;
-  }
-
-  .plc-intro img,
-  .plc-intro p {
-    animation: none;
-  }
-}
-  
+    .plc-intro {
+      position: fixed; inset: 0; z-index: 9999; display: grid;
+      place-content: center; justify-items: center;
+      background: linear-gradient(135deg, #081438, #174da0, #24b9e0);
+      opacity: 1;
+    }
+    .plc-intro img {
+      width: 140px; height: 140px; object-fit: cover; border-radius: 50%;
+      box-shadow: 0 0 30px #ffd42a60;
+    }
+    .plc-intro p { color: white; font-weight: bold; letter-spacing: 3px; }
+    .plc-intro.ready { animation: plcIntroFade 3.8s ease-in-out forwards; }
+    @keyframes plcIntroFade {
+      0%, 52% { opacity: 1; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .plc-intro { display: none; } }
     .auth-feedback { margin: 12px 0; text-align: center; line-height: 1.6; }
     .auth-code { margin-top: 16px; }
     .auth-code[hidden] { display: none; }
     .auth-code input { margin-top: 8px; }
     .auth-code button { margin-top: 10px; }
   </style>
+  <link rel="preload" as="image" href="assets/plc-profile.jpg">
 </head>
 
 <body>
   <div class="plc-intro">
-  <img src="assets/plc-profile.jpg" alt="شعار PLC">
+  <img width="140" height="140" fetchpriority="high" src="assets/plc-profile.jpg" alt="شعار PLC">
   <p>PES LIBYA CHAMPIONS</p>
 </div>
   <main class="page">
@@ -350,6 +165,22 @@
     </section>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="plc-auth.js"></script>
+  <script src="plc-auth.js?v=dashboard1"></script>
+<script>
+  (() => {
+    const intro = document.querySelector('.plc-intro');
+    const image = intro.querySelector('img');
+    const start = () => intro.classList.add('ready');
+    const skip = () => intro.remove();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { skip(); return; }
+    intro.addEventListener('animationend', skip, { once: true });
+    if (image.complete) { if (image.naturalWidth) start(); else skip(); }
+    else {
+      image.addEventListener('load', start, { once: true });
+      image.addEventListener('error', skip, { once: true });
+      setTimeout(() => { if (!intro.classList.contains('ready')) skip(); }, 2500);
+    }
+  })();
+  </script>
 </body>
 </html>
