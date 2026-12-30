@@ -127,7 +127,7 @@ experimental: { passkey: true }
           password: form.querySelector('#password').value
         });
         if (error) { tell('تعذر الدخول. تحقق من الإيميل وكلمة المرور وتأكيد البريد.'); return; }
-        tell('تم تسجيل الدخول بنجاح.');
+        location.assign('app.html#home');
       });
     });
   }
