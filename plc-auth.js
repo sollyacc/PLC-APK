@@ -76,12 +76,6 @@ experimental: { passkey: true }
     } finally { button.disabled = false; }
   };
   if (form.id === 'signup-form') {
-    let pendingEmail = '';
-    const panel = document.createElement('div');
-    panel.className = 'auth-code';
-    panel.hidden = true;
-    panel.innerHTML = '<label for="email-code">كود تأكيد البريد</label><input id="email-code" inputmode="numeric" autocomplete="one-time-code"><button type="button" id="verify-code">تأكيد الكود</button>';
-    feedback.after(panel);
     form.addEventListener('submit', event => {
       event.preventDefault();
       const password = form.querySelector('#password').value;
@@ -96,24 +90,9 @@ experimental: { passkey: true }
             emailRedirectTo: new URL('index.html', location.href).href }
         });
         if (error) { tell('تعذر إنشاء الحساب. تحقق من البيانات وحاول لاحقًا.'); return; }
-        pendingEmail = email;
-        panel.hidden = false;
-        tell('راجع بريدك لتأكيد الحساب. إذا وصلك كود، اكتبه تحت. إذا وصلك رابط، افتحه.');
+        sessionStorage.setItem('plc_pending_email', email);
+        location.assign('verify.html');
       });
-    });
-    panel.querySelector('button').addEventListener('click', async () => {
-      const token = panel.querySelector('input').value.trim();
-      if (!pendingEmail || !token) { tell('اكتب كود التأكيد أولًا.'); return; }
-      const verify = panel.querySelector('button');
-      verify.disabled = true;
-      try {
-        const { error } = await client.auth.verifyOtp({ email: pendingEmail, token, type: 'email' });
-        if (error) { tell('الكود غير صحيح أو انتهت صلاحيته.'); return; }
-        tell('تم تأكيد البريد بنجاح.');
-        panel.hidden = true;
-        await client.auth.signOut();
-      } catch { tell('تعذر التحقق من الكود.'); }
-      finally { verify.disabled = false; }
     });
   } else {
     const label = document.createElement('label');
@@ -131,4 +110,74 @@ experimental: { passkey: true }
       });
     });
   }
+})();
+
+
+// Email verification on verify.html
+(() => {
+  const form = document.querySelector('#verify-form');
+  if (!form) return;
+  const email = sessionStorage.getItem('plc_pending_email');
+  const feedback = document.querySelector('#verify-feedback');
+  const emailLabel = document.querySelector('#verify-email');
+  const resend = document.querySelector('#resend');
+  const digits = [...form.querySelectorAll('.digit')];
+  const submit = form.querySelector('button[type="submit"]');
+  if (!email) {
+    feedback.textContent = 'ارجع لإنشاء الحساب واطلب كودًا جديدًا.';
+    submit.disabled = true; resend.disabled = true; return;
+  }
+  emailLabel.textContent = email;
+  if (!window.supabase) {
+    feedback.textContent = 'تعذر تحميل خدمة الحسابات. حدّث الصفحة.';
+    submit.disabled = true; resend.disabled = true; return;
+  }
+  const client = window.supabase.createClient(
+    'https://xsiedmhlcfvinhjcupir.supabase.co',
+    'sb_publishable_CgjsvGfdZFrOXHg8Nw7Odw_wNefvGPE'
+  );
+  const clean = value => value.replace(/[٠-٩۰-۹]/g, c =>
+    String(c.charCodeAt(0) - (c >= '۰' ? 1776 : 1632))).replace(/[^0-9]/g, '');
+  function fill(index, value) {
+    const chars = clean(value).slice(0, digits.length - index);
+    [...chars].forEach((char, offset) => { digits[index + offset].value = char; });
+    digits[Math.min(index + chars.length, digits.length - 1)].focus();
+  }
+  digits.forEach((input, index) => {
+    input.addEventListener('input', () => {
+      const value = input.value;
+      input.value = '';
+      if (value) fill(index, value);
+    });
+    input.addEventListener('paste', event => {
+      event.preventDefault();
+      fill(index, event.clipboardData.getData('text'));
+    });
+    input.addEventListener('keydown', event => {
+      if (event.key === 'Backspace' && !input.value && index > 0) digits[index - 1].focus();
+    });
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const token = digits.map(input => input.value).join('');
+    if (token.length !== 8) { feedback.textContent = 'اكتب الكود المكوّن من 8 أرقام.'; return; }
+    submit.disabled = true;
+    try {
+      const { error } = await client.auth.verifyOtp({ email, token, type: 'email' });
+      if (error) { feedback.textContent = 'الكود غير صحيح أو انتهت صلاحيته.'; return; }
+      sessionStorage.removeItem('plc_pending_email');
+      await client.auth.signOut();
+      feedback.textContent = 'تم تأكيد البريد بنجاح.';
+      location.assign('index.html');
+    } catch { feedback.textContent = 'تعذر التحقق. حاول مجددًا.'; }
+    finally { submit.disabled = false; }
+  });
+  resend.addEventListener('click', async () => {
+    resend.disabled = true;
+    try {
+      const { error } = await client.auth.resend({ type: 'signup', email });
+      feedback.textContent = error ? 'تعذر الإرسال الآن. حاول لاحقًا.' : 'تم طلب إرسال كود جديد.';
+    } catch { feedback.textContent = 'تعذر الإرسال. حاول لاحقًا.'; }
+    finally { setTimeout(() => { resend.disabled = false; }, 30000); }
+  });
 })();
