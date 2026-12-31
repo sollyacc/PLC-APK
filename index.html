@@ -119,7 +119,7 @@
       0%, 52% { opacity: 1; visibility: visible; }
       100% { opacity: 0; visibility: hidden; pointer-events: none; }
     }
-    @media (prefers-reduced-motion: reduce) { .plc-intro { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .plc-intro.ready { animation: none; } }
     .auth-feedback { margin: 12px 0; text-align: center; line-height: 1.6; }
     .auth-code { margin-top: 16px; }
     .auth-code[hidden] { display: none; }
@@ -170,9 +170,9 @@
   (() => {
     const intro = document.querySelector('.plc-intro');
     const image = intro.querySelector('img');
-    const start = () => intro.classList.add('ready');
+    const start = () => { intro.classList.add('ready'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => intro.remove(), 3000); };
     const skip = () => intro.remove();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { skip(); return; }
+
     intro.addEventListener('animationend', skip, { once: true });
     if (image.complete) { if (image.naturalWidth) start(); else skip(); }
     else {
