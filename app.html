@@ -235,22 +235,6 @@ main {
     }
   }
 }
-        const page = pages.find(p => '#' + p.id === location.hash) || pages[0];
-        document.title = 'PLC | ' + page.name;
-        document.querySelector('#title').textContent = page.name;
-        document.querySelector('#lead').textContent = page.lead;
-        document.querySelector('#symbol').innerHTML = icon(page);
-        document.querySelector('#panel-title').textContent = page.name;
-        document.querySelector('#description').textContent = page.description;
-        const preview = document.querySelector('#preview');
-        preview.replaceChildren(...page.items.map(item => {
-          const chip = document.createElement('span'); chip.textContent = item; return chip;
-        }));
-        for (const button of nav.children) {
-          if (button.dataset.page === page.id) button.setAttribute('aria-current','page');
-          else button.removeAttribute('aria-current');
-        }
-      }
       for (const page of pages) {
         const button = document.createElement('button');
         button.type = 'button'; button.dataset.page = page.id;
