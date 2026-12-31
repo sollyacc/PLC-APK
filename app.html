@@ -184,6 +184,57 @@ main {
       const content = document.querySelector('#content');
       const icon = p => '<svg viewBox="0 0 24 24" aria-hidden="true">' + p.icon + '</svg>';
       function render() {
+  const page = pages.find(p => '#' + p.id === location.hash) || pages[0];
+  const account = page.id === 'account';
+  const panel = document.querySelector('.panel');
+  const logout = document.querySelector('#logout');
+
+  document.title = 'PLC | ' + page.name;
+  document.querySelector('.header-inner').style.display = 'none';
+  document.querySelector('.eyebrow').hidden = true;
+  document.querySelector('#title').hidden = true;
+  document.querySelector('#lead').hidden = true;
+
+  for (const selector of [
+    '#symbol', '.status', '#panel-title', '#description', '#preview'
+  ]) {
+    document.querySelector(selector).hidden = true;
+  }
+
+  let warning = document.querySelector('#coming-soon');
+
+  if (!warning) {
+    warning = document.createElement('div');
+    warning.id = 'coming-soon';
+    warning.innerHTML = `
+      <div style="font-size:68px; margin-bottom:14px;">⚠️</div>
+      <div>قيد التجهيز تحت إشراف المبدع فيصل</div>
+    `;
+    warning.style.cssText = `
+      text-align:center;
+      font-size:clamp(20px,5vw,30px);
+      font-weight:500;
+      color:#f5f8ff;
+      padding:24px 12px;
+    `;
+    panel.before(warning);
+  }
+
+  warning.style.fontFamily = getComputedStyle(nav).fontFamily;
+  warning.hidden = account;
+
+  panel.hidden = !account;
+  panel.style.textAlign = 'center';
+  panel.append(logout);
+
+  for (const button of nav.children) {
+    if (button.dataset.page === page.id) {
+      button.setAttribute('aria-current', 'page');
+    } else {
+      button.removeAttribute('aria-current');
+    }
+  }
+}
         const page = pages.find(p => '#' + p.id === location.hash) || pages[0];
         document.title = 'PLC | ' + page.name;
         document.querySelector('#title').textContent = page.name;
