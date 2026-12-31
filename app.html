@@ -109,6 +109,39 @@ main {
 </head>
 <body>
   <header class="header">
+    <style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .plc-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: linear-gradient(110deg, #101b35, #174873, #101b35);
+    border-bottom: 2px solid #ffd42a;
+    color: white;
+    font-family: Tajawal, Arial, sans-serif;
+    font-weight: 700;
+  }
+
+  .plc-topbar img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ffd42a;
+  }
+</style>
+
+<div class="plc-topbar">
+  <img src="assets/plc-profile.jpg" alt="شعار PLC">
+  <span>ومن أجل عائلة واحدة نرتقي</span>
+</div>
     <div class="header-inner">
       <div class="brand"><div class="mark">PLC</div><div><strong>أبطال بيس ليبيا</strong><small>Pes Libya Champions</small></div></div>
       <button class="logout" id="logout" hidden>تسجيل الخروج</button>
@@ -374,6 +407,16 @@ if (document.readyState === 'loading') {
       animation: none;
     }
   }
+
+@font-face {
+  font-family: 'QTS Manga';
+  src: url('assets/QTS-Manga.ttf') format('truetype');
+  font-display: swap;
+}
+
+.plc-topbar span {
+  font-family: 'QTS Manga', Arial, sans-serif;
+}
 </style>
 
 <div id="stadium-welcome" dir="rtl" hidden>
